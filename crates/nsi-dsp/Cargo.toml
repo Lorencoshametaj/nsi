@@ -1,0 +1,18 @@
+[package]
+name = "nsi-dsp"
+description = "Neural Substrate Interface (NSI) — real-time DSP over AcquisitionFrame chunks: biquad bandpass filter (DF2T, per-channel state), common-average reference (CAR), MAD/std threshold spike detector with refractory + peak-amplitude features. std/core only, allocation-free per chunk after init."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "algorithms"]
+keywords = ["neuroscience", "electrophysiology", "dsp", "spike-detection", "filter"]
+
+[dependencies]
+# v0 invariant: std/core only plus the locked core contract.
+nsi-core = { path = "../nsi-core" }
+
+[lints]
+workspace = true

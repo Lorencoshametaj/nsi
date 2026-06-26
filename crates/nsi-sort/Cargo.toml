@@ -1,0 +1,21 @@
+[package]
+name = "nsi-sort"
+description = "Neural Substrate Interface (NSI) — streaming + batch template-matching spike sorting over nsi-dsp SpikeEvents and filtered waveforms. Emits a SpikeInterface-readable NpzSortingExtractor .npz (hand-rolled NumPy .npy + stored .zip) plus a JSON sidecar. std/core only."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "encoding"]
+keywords = ["neuroscience", "spike-sorting", "electrophysiology", "template-matching", "spikeinterface"]
+
+[dependencies]
+# v0 invariant: std/core only plus the locked core contract, the DSP types
+# (SpikeEvent / filtered waveform), and the hand-rolled JSON emitter we reuse.
+nsi-core = { path = "../nsi-core" }
+nsi-dsp = { path = "../nsi-dsp" }
+nsi-store = { path = "../nsi-store" }
+
+[lints]
+workspace = true

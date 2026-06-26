@@ -1,0 +1,21 @@
+[package]
+name = "nsi-monitor"
+description = "NSI live monitoring layer: a cheap, non-blocking FrameSink tap over the live DSP pipeline plus a hand-rolled std HTTP/1.1 + Server-Sent-Events server that streams a self-contained, dependency-free dashboard (multi-channel scope, spike raster, firing-rate bars, throughput/jitter metrics). std/core only."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "visualization", "web-programming::http-server"]
+keywords = ["neuroscience", "electrophysiology", "monitoring", "dashboard", "sse"]
+publish = false
+
+[dependencies]
+# v0 invariant: std/core only plus NSI crates by path.
+nsi-core = { path = "../nsi-core" }
+nsi-dsp = { path = "../nsi-dsp" }
+nsi-store = { path = "../nsi-store" }
+
+[lints]
+workspace = true

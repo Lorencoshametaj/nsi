@@ -1,0 +1,17 @@
+[package]
+name = "nsi-core"
+description = "Neural Substrate Interface (NSI) — locked core: POD wire types, device traits, capability/clock models."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "embedded", "no-std::no-alloc"]
+keywords = ["neuroscience", "electrophysiology", "realtime", "abi", "wire-format"]
+
+[dependencies]
+# v0 invariant: nsi-core depends on NOTHING but std/core. Do not add deps here.
+
+[lints]
+workspace = true

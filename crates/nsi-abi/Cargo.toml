@@ -1,0 +1,18 @@
+[package]
+name = "nsi-abi"
+description = "Neural Substrate Interface (NSI) — the stable C ABI: the repr(C) driver vtable, mirror structs, entry point, and a safe Rust adapter from a loaded vtable to a `dyn NeuralDevice`."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["external-ffi-bindings", "science", "embedded", "no-std"]
+keywords = ["neuroscience", "electrophysiology", "abi", "ffi", "vtable"]
+
+[dependencies]
+# v0 invariant: std/core only, plus the locked core. No external deps.
+nsi-core = { path = "../nsi-core" }
+
+[lints]
+workspace = true

@@ -1,0 +1,22 @@
+[package]
+name = "nsi-runtime"
+description = "Neural Substrate Interface (NSI) — runtime: lock-free SPSC ring, device table, loaned-message pool, clock service, and frame-sink fan-out. std-only, zero external deps."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "concurrency", "embedded"]
+keywords = ["neuroscience", "electrophysiology", "realtime", "lock-free", "runtime"]
+
+[dependencies]
+# v0 invariant: std/core only plus the locked core. No external deps (no
+# tokio/crossbeam/etc.); all concurrency primitives are hand-rolled on `std`.
+nsi-core = { path = "../nsi-core" }
+
+# Sibling runtime crates (nsi-abi, nsi-driver-emu, ...) are not yet on disk;
+# add their path dependencies here as each lands.
+
+[lints]
+workspace = true

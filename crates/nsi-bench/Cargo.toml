@@ -1,0 +1,37 @@
+[package]
+name = "nsi-bench"
+description = "Neural Substrate Interface (NSI) — std-only benchmark harness: drives an emulator device through a runtime pipeline into a stub at-rest writer, measuring sustained throughput, per-frame jitter percentiles, and hot-path allocations."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "development-tools::profiling"]
+keywords = ["neuroscience", "electrophysiology", "benchmark", "throughput", "latency"]
+publish = false
+
+[dependencies]
+# v0 invariant: std/core only. nsi-bench depends on nsi-core by path.
+#
+# The harness is designed to drive `nsi-driver-emu` -> `nsi-runtime` -> a stub
+# NWB/Zarr writer. Those sibling crates have not landed yet, so until they do
+# the emulator driver, the runtime pipeline, and the at-rest writer live as
+# internal modules here (see `src/emu.rs`, `src/runtime.rs`, `src/writer.rs`),
+# each behind the real `nsi-core` traits. When the crates land, add:
+#     nsi-runtime    = { path = "../nsi-runtime" }
+#     nsi-driver-emu = { path = "../nsi-driver-emu" }
+# and swap the internal modules for the published types — the harness code is
+# written against the `nsi-core` trait surface, so the diff is mechanical.
+nsi-core = { path = "../nsi-core" }
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "nsi-bench"
+path = "src/main.rs"
+
+[lib]
+name = "nsi_bench"
+path = "src/lib.rs"

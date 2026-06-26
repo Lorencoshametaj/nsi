@@ -1,0 +1,36 @@
+[package]
+name = "nsi-cli"
+description = "Neural Substrate Interface (NSI) — the `nsid` command-line tool: record an emulator/file device to a Zarr or Open Ephys store, replay a recording, run the DSP pipeline, and drive a closed loop end-to-end. std/core only."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "command-line-utilities"]
+keywords = ["neuroscience", "electrophysiology", "cli", "zarr", "closed-loop"]
+publish = false
+
+[dependencies]
+# v0 invariant: std/core only plus the NSI crates by path.
+nsi-core = { path = "../nsi-core" }
+nsi-runtime = { path = "../nsi-runtime" }
+nsi-driver-emu = { path = "../nsi-driver-emu" }
+nsi-driver-file = { path = "../nsi-driver-file" }
+nsi-driver-intan = { path = "../nsi-driver-intan" }
+nsi-dsp = { path = "../nsi-dsp" }
+nsi-store = { path = "../nsi-store" }
+nsi-sort = { path = "../nsi-sort" }
+nsi-loop = { path = "../nsi-loop" }
+nsi-monitor = { path = "../nsi-monitor" }
+
+[[bin]]
+name = "nsid"
+path = "src/main.rs"
+
+[lib]
+name = "nsi_cli"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

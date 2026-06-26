@@ -1,0 +1,52 @@
+[workspace]
+resolver = "2"
+# Full v0 scaffold: nsi-core is the locked canonical core; the remaining crates
+# are scaffolded against it (emulator-first).
+members = [
+    "crates/nsi-core",
+    "crates/nsi-abi",
+    "crates/nsi-runtime",
+    "crates/nsi-driver-emu",
+    "crates/nsi-conformance",
+    "crates/nsi-bench",
+    # Complete-v1 crates: DSP, at-rest storage, file replay, closed loop, CLI.
+    "crates/nsi-dsp",
+    "crates/nsi-store",
+    # Spike sorting: streaming + batch template matcher, SpikeInterface-readable npz.
+    "crates/nsi-sort",
+    "crates/nsi-driver-file",
+    "crates/nsi-loop",
+    "crates/nsi-cli",
+    # Real-hardware driver: Intan RHX over TCP (pure std, mock-tested).
+    "crates/nsi-driver-intan",
+    # Live monitoring: non-blocking pipeline tap + hand-rolled HTTP/SSE dashboard.
+    "crates/nsi-monitor",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.74"
+license = "Apache-2.0 OR MIT"
+repository = "https://example.invalid/nsi"
+authors = ["NSI contributors"]
+
+# Shared lint configuration. Every crate inherits these via `[lints] workspace = true`.
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+# The hot path is latency-sensitive; favour aggressive optimisation and LTO.
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[profile.bench]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

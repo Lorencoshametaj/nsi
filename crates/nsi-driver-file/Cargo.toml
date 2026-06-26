@@ -1,0 +1,19 @@
+[package]
+name = "nsi-driver-file"
+description = "Neural Substrate Interface (NSI) — file-replay NeuralDevice: streams AcquisitionFrames from a Zarr v2 store or Open Ephys binary recording at real-time pace (or a speed multiplier), via nsi-store readers. std/core only."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "simulation"]
+keywords = ["neuroscience", "electrophysiology", "replay", "zarr", "open-ephys"]
+
+[dependencies]
+# v0 invariant: std/core only plus the locked core and the storage readers.
+nsi-core = { path = "../nsi-core" }
+nsi-store = { path = "../nsi-store" }
+
+[lints]
+workspace = true

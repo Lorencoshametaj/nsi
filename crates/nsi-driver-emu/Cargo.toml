@@ -1,0 +1,28 @@
+[package]
+name = "nsi-driver-emu"
+description = "NSI emulator drivers: a synthetic signal generator and a file-replay stub implementing `NeuralDevice` — zero-hardware testing for the whole stack."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "simulation", "development-tools::testing"]
+keywords = ["neuroscience", "electrophysiology", "emulator", "synthetic", "testing"]
+
+[dependencies]
+# v0 invariant: std/core only. The only dependency is the locked core contract.
+nsi-core = { path = "../nsi-core" }
+# `nsi-runtime` is a planned sibling; the emulator does not require it for v0
+# (it implements `NeuralDevice` directly and drives `FrameSink` itself). When
+# the runtime lands, add it here:
+# nsi-runtime = { path = "../nsi-runtime" }
+
+[dev-dependencies]
+# Instrumentation only: lets detector-accuracy tests run the real spike
+# detector against the synthetic Extracellular signal. No cycle: nsi-dsp does
+# not depend on nsi-driver-emu.
+nsi-dsp = { path = "../nsi-dsp" }
+
+[lints]
+workspace = true

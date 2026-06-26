@@ -1,0 +1,19 @@
+[package]
+name = "nsi-loop"
+description = "Neural Substrate Interface (NSI) — closed-loop controller: consumes spike events from nsi-dsp and issues StimulationCommands via a NeuralDevice, measuring spike-to-stim round-trip latency (min/mean/p99). std/core only."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "algorithms"]
+keywords = ["neuroscience", "electrophysiology", "closed-loop", "stimulation", "latency"]
+
+[dependencies]
+# v0 invariant: std/core only plus the locked core and the DSP spike events.
+nsi-core = { path = "../nsi-core" }
+nsi-dsp = { path = "../nsi-dsp" }
+
+[lints]
+workspace = true

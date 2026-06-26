@@ -1,0 +1,38 @@
+[package]
+name = "nsi-conformance"
+description = "Neural Substrate Interface (NSI) — the conformance suite that DEFINES validity: seq/clock monotonicity, GAP_BEFORE-on-loss, capability honesty, zero-allocation on the hot path, overflow-policy behaviour, and reference closed-loop equivalence."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["development-tools::testing", "science"]
+keywords = ["neuroscience", "conformance", "testing", "realtime", "nsi"]
+
+[dependencies]
+# v0 invariant: std/core only. No external crates (no tokio/crossbeam/criterion).
+# The conformance suite is defined purely in terms of the locked core contract.
+nsi-core = { path = "../nsi-core" }
+
+# Sibling crates the suite is *intended* to exercise once they land. They are
+# kept commented so this crate `cargo build`s offline against `nsi-core` alone
+# today; uncomment each as its manifest+sources stabilise, then flip the
+# `emu` integration test (tests/emu.rs) to drive `nsi_driver_emu::EmuDevice`
+# instead of the in-crate `harness::MockDevice` reference fixture.
+# nsi-runtime    = { path = "../nsi-runtime" }
+# nsi-driver-emu = { path = "../nsi-driver-emu" }
+
+[features]
+# Enables the counting global allocator used by the zero-allocation hot-path
+# checks. Gated so the custom `#[global_allocator]` is only installed in test
+# builds and never leaks into a production link of this crate as a library.
+track-alloc = []
+
+[lints]
+workspace = true
+
+[[test]]
+name = "conformance"
+path = "tests/conformance.rs"
+required-features = ["track-alloc"]

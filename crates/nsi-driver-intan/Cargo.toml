@@ -1,0 +1,18 @@
+[package]
+name = "nsi-driver-intan"
+description = "Neural Substrate Interface (NSI) — real-hardware NeuralDevice for Intan RHX (RHD systems) over TCP. Connects to the RHX acquisition software's text command port and binary waveform-data port as a pure-std TCP client, decodes the documented RHX waveform data block (magic 0x2ef07a08, 128 frames/block, uint32 timestamp + uint16-per-channel samples, little-endian) into NSI AcquisitionFrames. No Opal-Kelly/FPGA SDK, no C, no external crates. Ships a byte-exact mock RHX server for hardware-free testing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "hardware-support"]
+keywords = ["neuroscience", "electrophysiology", "intan", "rhx", "tcp"]
+
+[dependencies]
+# v0 invariant: std/core only plus the locked core. NO external crates, NO C.
+nsi-core = { path = "../nsi-core" }
+
+[lints]
+workspace = true

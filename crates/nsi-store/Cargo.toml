@@ -1,0 +1,19 @@
+[package]
+name = "nsi-store"
+description = "Neural Substrate Interface (NSI) — at-rest storage: streaming WriterSink (FrameSink) implementations for the Zarr v2 store layout and the Open Ephys binary format, plus matching readers. Hand-rolled JSON + raw little-endian int16 chunks; std/core only, ecosystem-openable (SpikeInterface / zarr-python)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+categories = ["science", "filesystem", "encoding"]
+keywords = ["neuroscience", "zarr", "open-ephys", "electrophysiology", "storage"]
+
+[dependencies]
+# v0 invariant: std/core only plus the locked core contract. JSON, the Zarr v2
+# store, and the Open Ephys container are all hand-rolled on `std`.
+nsi-core = { path = "../nsi-core" }
+
+[lints]
+workspace = true

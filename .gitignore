@@ -1,0 +1,16 @@
+# Rust build artifacts
+/target
+**/*.rs.bk
+*.pdb
+
+# Cargo.lock IS committed — the workspace ships binaries (nsid, nsi-bench),
+# so a locked, reproducible build matters.
+
+# Editor / OS noise
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Generated C headers (nsi-abi emits these via cbindgen)
+/include/*.h
